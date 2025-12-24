@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  k6:
+    image: grafana/k6:latest
+    container_name: k6-load-tester
+    volumes:
+      - ./scripts:/scripts
+      - ./results:/results
+      - ./config:/config
+    networks:
+      - k6-network
+    environment:
+      - BASE_URL=${BASE_URL:-http://host.docker.internal:8080}
+      - PRODUCT_URL=${PRODUCT_URL:-http://host.docker.internal:8080}
+      - ORDER_URL=${ORDER_URL:-http://host.docker.internal:8081}
+      - INVENTORY_URL=${INVENTORY_URL:-http://host.docker.internal:8082}
+      - GATEWAY_URL=${GATEWAY_URL:-http://host.docker.internal:9000}
+    command: run /scripts/all-services.js
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  k6-network:
+    driver: bridge
+

@@ -1,0 +1,12 @@
+# Test results
+results/
+*.json
+*.csv
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
